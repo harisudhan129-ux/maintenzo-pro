@@ -1,0 +1,26 @@
+{% extends "billing/base.html" %}
+{% block content %}
+<h3>Payments for {{ bill.tenant.name }} — {{ bill.month }}</h3>
+<table class="table">
+  <thead><tr><th>ID</th><th>Amount</th><th>Mode</th><th>Date</th><th>Receipt</th></tr></thead>
+  <tbody>
+    {% for p in payments %}
+      <tr>
+        <td>{{ p.payment_id }}</td>
+        <td>₹{{ p.amount }}</td>
+        <td>{{ p.mode }}</td>
+        <td>{{ p.date|date:"d M Y H:i" }}</td>
+        <td>
+          {% if p.receipt_file %}
+            <a href="{{ p.receipt_file.url }}" target="_blank">View</a>
+          {% else %}
+            {{ p.receipt_number|default:"-" }}
+          {% endif %}
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5">No payments yet</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

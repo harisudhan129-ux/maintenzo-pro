@@ -1,0 +1,19 @@
+{% extends "billing/base.html" %}
+{% block content %}
+<div class="card p-4">
+  <h3>Payment Receipt</h3>
+  <p><strong>Receipt:</strong> {{ payment.receipt_number }}</p>
+  <p><strong>Tenant:</strong> {{ payment.bill.tenant.name }} ({{ payment.bill.tenant.flat_id }})</p>
+  <p><strong>Bill Month:</strong> {{ payment.bill.month }}</p>
+  <p><strong>Amount:</strong> ₹{{ payment.amount }}</p>
+  <p><strong>Mode:</strong> {{ payment.mode }}</p>
+  <p><strong>Date:</strong> {{ payment.date|date:"d M Y H:i" }}</p>
+
+  {% if payment.receipt_file %}
+    <p><a href="{{ payment.receipt_file.url }}" target="_blank">View scanned receipt</a></p>
+  {% endif %}
+
+  <a class="btn btn-primary" href="javascript:window.print()">Print / Save PDF</a>
+  <a class="btn btn-secondary" href="{% url 'bill_list' %}">Back to bills</a>
+</div>
+{% endblock %}

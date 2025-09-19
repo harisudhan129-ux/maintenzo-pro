@@ -1,0 +1,48 @@
+{% extends "billing/base.html" %}
+{% block content %}
+<h2>Complaints</h2>
+
+{% if not request.session.admin_id %}
+    <!-- Tenants can raise -->
+    <a href="{% url 'raise_complaint' %}" class="btn btn-danger mb-3">+ Raise Complaint</a>
+{% endif %}
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Tenant</th>
+            <th>Message</th>
+            <th>Status</th>
+            <th>Date</th>
+            {% if request.session.admin_id %}
+                <th>Actions</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in complaints %}
+        <tr>
+            <td>{{ c.complaint_id }}</td>
+            <td>{{ c.tenant.name }} ({{ c.tenant.flat_id }})</td>
+            <td>{{ c.message }}</td>
+            <td>
+                {% if c.status == "Resolved" %}
+                    <span class="badge bg-success">Resolved</span>
+                {% else %}
+                    <span class="badge bg-danger">Open</span>
+                {% endif %}
+            </td>
+            <td>{{ c.date_raised|date:"d M Y H:i" }}</td>
+            {% if request.session.admin_id %}
+                <td>
+                    {% if c.status == "Open" %}
+                        <a href="{% url 'resolve_complaint' c.complaint_id %}" class="btn btn-primary btn-sm">Mark Resolved</a>
+                    {% endif %}
+                </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

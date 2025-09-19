@@ -1,0 +1,85 @@
+{% extends "billing/base.html" %}
+{% block content %}
+<style>
+  body {
+    background-color: #f8f9fa;
+  }
+  .card-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 20px;
+  }
+  .add-tenant-card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+  }
+  .add-tenant-card h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #343a40;
+    margin-bottom: 20px;
+  }
+  .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+  }
+  .form-control {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    padding: 12px;
+    width: 100%;
+    transition: all 0.3s ease;
+  }
+  .form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+  }
+  .btn-save {
+    background-color: #007bff;
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+  }
+  .btn-save:hover {
+    background-color: #0056b3;
+  }
+</style>
+
+<div class="card-container">
+    <div class="add-tenant-card">
+        <h2>Add Tenant</h2>
+       <form method="POST">
+  {% csrf_token %}
+  <label>Flat ID</label>
+  <input type="text" name="flat_id" class="form-control" required>
+
+  <label>Name</label>
+  <input type="text" name="name" class="form-control" required>
+
+  <label>Phone</label>
+  <input type="text" name="phone" class="form-control" required>
+
+  <label>Email</label>
+  <input type="email" name="email" class="form-control">  <!-- ✅ New -->
+
+  <label>Square Feet</label>
+  <input type="number" name="sqft" class="form-control" required>
+
+  <button type="submit" class="btn btn-success mt-3">Add Tenant</button>
+</form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "billing/base.html" %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h2>Edit Tenant - {{ tenant.name }}</h2>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Flat ID</label>
+                    <input type="text" class="form-control" value="{{ tenant.flat_id }}" disabled>
+                    <small class="text-muted">Flat ID cannot be changed</small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="name" class="form-control" value="{{ tenant.name }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Phone</label>
+                    <input type="text" name="phone" class="form-control" value="{{ tenant.phone }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" value="{{ tenant.email }}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Square Feet</label>
+                    <input type="number" name="sqft" class="form-control" value="{{ tenant.sqft }}" required>
+                </div>
+
+                <button type="submit" class="btn btn-success">💾 Update Tenant</button>
+                <a href="{% url 'tenant_list' %}" class="btn btn-secondary">⬅ Back</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

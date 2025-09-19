@@ -1,0 +1,33 @@
+{% extends "billing/base.html" %}
+{% block content %}
+
+<div class="container mt-5 text-center">
+    <h1 class="mb-4">🏢 Welcome to Maintezo Society Portal</h1>
+    <p class="lead">Please select your role to continue:</p>
+
+    <div class="row mt-5 justify-content-center">
+        <!-- Tenant Card -->
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-lg">
+                <div class="card-body">
+                    <h2 class="card-title">👨‍👩‍👧 Tenant</h2>
+                    <p class="card-text">Login to view bills, upload payment proof, raise complaints, and check notices.</p>
+                    <a href="{% url 'tenant_login' %}" class="btn btn-primary btn-lg w-100">Tenant Login</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Card -->
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-lg">
+                <div class="card-body">
+                    <h2 class="card-title">🛠 Admin</h2>
+                    <p class="card-text">Login to manage bills, verify payments, handle complaints, and post notices.</p>
+                    <a href="{% url 'admin_login' %}" class="btn btn-success btn-lg w-100">Admin Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

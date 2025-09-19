@@ -1,0 +1,16 @@
+{% extends "billing/base.html" %}
+{% block content %}
+<h2>Add Notice</h2>
+<form method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label>Title</label>
+        <input type="text" name="title" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Message</label>
+        <textarea name="message" class="form-control" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Post Notice</button>
+</form>
+{% endblock %}

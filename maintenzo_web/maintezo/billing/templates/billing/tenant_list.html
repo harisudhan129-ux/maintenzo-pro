@@ -1,0 +1,38 @@
+{% extends "billing/base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Tenant List</h2>
+    <a href="{% url 'add_tenant' %}" class="btn btn-success">➕ Add Tenant</a>
+</div>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Flat ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Sqft</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for tenant in tenants %}
+        <tr>
+            <td>{{ tenant.flat_id }}</td>
+            <td>{{ tenant.name }}</td>
+            <td>{{ tenant.phone }}</td>
+            <td>{{ tenant.sqft }}</td>
+            <td>
+                <a href="{% url 'edit_tenant' tenant.flat_id %}" class="btn btn-warning btn-sm">✏️ Edit</a>
+                <a href="{% url 'delete_tenant' tenant.flat_id %}" class="btn btn-danger btn-sm">❌ Delete</a>
+                <a href="{% url 'generate_bill' tenant.flat_id %}" class="btn btn-primary btn-sm">💰 Generate Bill</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="mt-4">
+    <a href="{% url 'bill_list' %}" class="btn btn-info">View All Bills</a>
+</div>
+{% endblock %}

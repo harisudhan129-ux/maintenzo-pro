@@ -1,0 +1,15 @@
+{% extends "billing/base.html" %}
+{% block content %}
+<h2>Tenant Login</h2>
+<form method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label>Flat ID</label>
+        <input type="text" name="flat_id" class="form-control" placeholder="e.g. A-101" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Login</button>
+    {% if error %}
+        <p class="text-danger mt-2">{{ error }}</p>
+    {% endif %}
+</form>
+{% endblock %}

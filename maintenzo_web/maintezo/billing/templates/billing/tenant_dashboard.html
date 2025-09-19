@@ -1,0 +1,159 @@
+{% extends "billing/base.html" %}
+{% block content %}
+
+<h2>Welcome, {{ tenant.name }} ({{ tenant.flat_id }})</h2>
+
+<div style="background:#f8f9fa; padding:10px; margin:10px 0; border:1px solid #ccc; display: flex; justify-content: space-between; align-items: center;">
+    <h4>💰 Total Balance Due: 
+        {% if balance_due > 0 %}
+            <span style="color:red;">₹{{ balance_due }}</span>
+        {% else %}
+            <span style="color:green;">No Dues ✅</span>
+        {% endif %}
+    </h4>
+    <a href="{% url 'tenant_payments' %}" class="btn btn-sm btn-secondary">My Payments</a>
+</div>
+
+<hr>
+<h2>Your Bills</h2>
+<table class="table">
+    <tr>
+        <th>Month</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Payment Proof</th>
+    </tr>
+    {% for bill in bills %}
+    <tr>
+        <td>{{ bill.month }}</td>
+        <td>₹{{ bill.amount }}</td>
+        <td>
+            {% if bill.status == "Unpaid" %}
+                <span style="color:red;">Unpaid ❌</span>
+            {% elif bill.status == "Pending" %}
+                <span style="color:orange;">Pending Verification ⏳</span>
+            {% elif bill.status == "Paid" %}
+                <span style="color:green;">Paid ✅</span>
+            {% endif %}
+        </td>
+        <td>
+            {% if bill.payment_proof %}
+                <a href="{{ bill.payment_proof.url }}" target="_blank" class="btn btn-info btn-sm">View Proof</a>
+            {% else %}
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden" name="bill_id" value="{{ bill.bill_id }}">
+                    <input type="file" name="payment_proof" required>
+                    <button type="submit" class="btn btn-primary btn-sm">Upload</button>
+                </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<hr>
+<h3>Your Complaints</h3>
+<ul>
+    {% for c in complaints %}
+    <li>{{ c.message }} - <strong>{{ c.status }}</strong></li>
+    {% empty %}
+    <li>No complaints raised</li>
+    {% endfor %}
+</ul>
+
+<hr>
+<h3>📩 Raise New Complaint</h3>
+<form method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+        <textarea name="message" class="form-control" placeholder="Type your complaint..." required></textarea>
+    </div>
+    <button type="submit" class="btn btn-danger">Submit Complaint</button>
+</form>
+
+<hr>
+<h3>📋 Your Complaints</h3>
+<ul class="list-group">
+    {% for c in complaints %}
+        <li class="list-group-item">
+            {{ c.message }} — 
+            <strong>
+                {% if c.status == "Open" %}
+                    <span style="color:red;">Open ❌</span>
+                {% else %}
+                    <span style="color:green;">Resolved ✅</span>
+                {% endif %}
+            </strong>
+        </li>
+    {% empty %}
+        <li class="list-group-item">No complaints raised yet</li>
+    {% endfor %}
+</ul>
+
+<hr>
+<h3>Latest Notices</h3>
+<ul>
+    {% for n in notices %}
+    <li><strong>{{ n.title }}</strong>: {{ n.message }}</li>
+    {% empty %}
+    <li>No notices</li>
+    {% endfor %}
+</ul>
+
+<hr>
+<h3>Community Chat</h3>
+<div style="height:150px; overflow-y:scroll; border:1px solid #ddd; padding:5px;">
+    {% for m in messages %}
+        <p><strong>{{ m.tenant.name }}</strong>: {{ m.message }}</p>
+    {% empty %}
+        <p>No chat messages yet</p>
+    {% endfor %}
+</div>
+
+
+<hr>
+<h2>Bill List (Admin View)</h2>
+<table class="table table-bordered">
+    <tr>
+        <th>Bill ID</th>
+        <th>Tenant</th>
+        <th>Month</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Payment Proof</th>
+        <th>Actions</th>
+    </tr>
+    {% for bill in bills %}
+    <tr>
+        <td>{{ bill.bill_id }}</td>
+        <td>{{ bill.tenant.name }} ({{ bill.tenant.flat_id }})</td>
+        <td>{{ bill.month }}</td>
+        <td>₹{{ bill.amount }}</td>
+        <td>
+            {% if bill.status == "Unpaid" %}
+                <span style="color:red;">Unpaid ❌</span>
+            {% elif bill.status == "Pending" %}
+                <span style="color:orange;">Pending Verification ⏳</span>
+            {% elif bill.status == "Paid" %}
+                <span style="color:green;">Paid ✅</span>
+            {% endif %}
+        </td>
+        <td>
+            {% if bill.payment_proof %}
+                <a href="{{ bill.payment_proof.url }}" target="_blank" class="btn btn-info btn-sm">View Proof</a>
+                {% if bill.status == "Pending" %}
+                    <a href="{% url 'verify_payment' bill.bill_id %}" class="btn btn-success btn-sm">Mark Verified</a>
+                {% endif %}
+            {% else %}
+                ❌ Not Uploaded
+            {% endif %}
+        </td>
+        <td>
+            <a href="{% url 'generate_bill' bill.tenant.flat_id %}" class="btn btn-warning btn-sm">Regenerate</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

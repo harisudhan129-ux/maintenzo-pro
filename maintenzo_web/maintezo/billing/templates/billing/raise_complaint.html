@@ -1,0 +1,12 @@
+{% extends "billing/base.html" %}
+{% block content %}
+<h2>Raise a Complaint</h2>
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label class="form-label">Complaint Message</label>
+        <textarea name="message" class="form-control" rows="3" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit Complaint</button>
+</form>
+{% endblock %}
